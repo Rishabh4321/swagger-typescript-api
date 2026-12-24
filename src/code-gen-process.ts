@@ -118,7 +118,7 @@ export class CodeGenProcess {
       resolvedSwaggerSchema.usageSchema.components || {},
     )) {
       for (const [typeName, rawTypeData] of Object.entries(
-        component as Record<string, unknown>,
+        (component ?? {}) as Record<string, unknown>,
       )) {
         this.schemaComponentsMap.createComponent(
           this.schemaComponentsMap.createRef([
